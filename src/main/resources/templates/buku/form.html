@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="id" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Form Buku</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body>
+<div th:replace="~{fragments :: nav}"></div><main class="container narrow">
+<a class="back" th:href="@{/buku}" title="Kembali ke data buku" aria-label="Kembali ke data buku"><span class="material-symbols-rounded">arrow_back</span></a><div class="form-card"><h1 th:text="${buku.id == null ? 'Tambah Buku' : 'Edit Buku'}"></h1>
+<form th:action="@{/buku/simpan}" th:object="${buku}" method="post"><input type="hidden" th:field="*{id}">
+<label>Judul Buku<input th:field="*{judul}" placeholder="Contoh: Laskar Pelangi"><small class="field-error" th:errors="*{judul}"></small></label>
+<div class="grid-2"><label>Penulis<input th:field="*{penulis}" placeholder="Nama penulis"><small class="field-error" th:errors="*{penulis}"></small></label><label>Penerbit<input th:field="*{penerbit}" placeholder="Nama penerbit"><small class="field-error" th:errors="*{penerbit}"></small></label></div>
+<div class="grid-2"><label>Tahun Terbit<input type="number" th:field="*{tahunTerbit}" placeholder="2024"><small class="field-error" th:errors="*{tahunTerbit}"></small></label><label>Jumlah Stok<input type="number" min="0" th:field="*{stok}"><small class="field-error" th:errors="*{stok}"></small></label></div>
+<div class="form-actions"><a class="btn" th:href="@{/buku}">Batal</a><button class="btn primary" type="submit">Simpan Buku</button></div></form></div></main></body></html>

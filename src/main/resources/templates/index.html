@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard - Perpustakaan Mini</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="container">
+    <section class="go-hero">
+        <div class="hero-copy"><span class="hero-label">SISTEM PERPUSTAKAAN</span><h1>Kelola buku.<br><em>Tanpa ribet.</em></h1><p>Semua data koleksi, anggota, dan transaksi tersusun rapi dalam satu sistem.</p><div class="hero-actions"><a class="btn hero-primary" th:href="@{/peminjaman/tambah}">Catat peminjaman</a><a class="btn hero-secondary" th:href="@{/buku}">Lihat koleksi</a></div></div>
+        <div class="hero-summary"><div class="summary-head"><span>STATUS HARI INI</span><span class="live-dot">Aktif</span></div><div class="summary-number"><strong th:text="${sedangDipinjam}">0</strong><span>buku sedang dipinjam</span></div><div class="summary-line"></div><div class="summary-row"><span><b th:text="${jumlahBuku}">0</b>Total koleksi</span><span><b th:text="${jumlahPeminjam}">0</b>Peminjam</span><span><b th:text="${bukuTersedia}">0</b>Tersedia</span></div></div>
+    </section>
+    <div class="section-title"><div><span>RINGKASAN</span><h2>Aktivitas perpustakaan</h2></div><p>Data terbaru dari sistem perpustakaan Anda.</p></div>
+    <section class="stats">
+        <article><div class="stat-icon blue material-symbols-rounded">library_books</div><div><span>Total Judul Buku</span><strong th:text="${jumlahBuku}">0</strong></div></article>
+        <article><div class="stat-icon green material-symbols-rounded">inventory_2</div><div><span>Buku Tersedia</span><strong th:text="${bukuTersedia}">0</strong></div></article>
+        <article><div class="stat-icon purple material-symbols-rounded">group</div><div><span>Total Peminjam</span><strong th:text="${jumlahPeminjam}">0</strong></div></article>
+        <article><div class="stat-icon orange material-symbols-rounded">bookmark</div><div><span>Sedang Dipinjam</span><strong th:text="${sedangDipinjam}">0</strong></div></article>
+    </section>
+    <section class="panel home-panel">
+        <div class="panel-head"><div><h2>Menu Utama</h2><p>Kelola data dan transaksi perpustakaan</p></div></div>
+        <div class="menu-list">
+            <a th:href="@{/buku}"><span class="menu-icon material-symbols-rounded">menu_book</span><div><strong>Data Buku</strong><span>Kelola koleksi dan stok buku</span></div></a>
+            <a th:href="@{/peminjam}"><span class="menu-icon material-symbols-rounded">badge</span><div><strong>Data Peminjam</strong><span>Kelola identitas anggota perpustakaan</span></div></a>
+            <a th:href="@{/peminjaman}"><span class="menu-icon material-symbols-rounded">assignment</span><div><strong>Transaksi Peminjaman</strong><span>Lihat peminjaman, jatuh tempo, dan pengembalian</span></div></a>
+        </div>
+    </section>
+</main>
+</body></html>
